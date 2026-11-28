@@ -1,0 +1,110 @@
+=== LINE COUNT (v1) ===
+127 src/main/java/ru/piv021/passwordchecker/PasswordPolicyChecker.java
+119 non-empty lines
+
+=== MAVEN CLEAN TEST (v1) ===
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< ru.piv021:password-policy-checker >------------------
+[INFO] Building Password Policy Checker 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ password-policy-checker ---
+[INFO] Deleting /home/ter/.gemini/antigravity/scratch/password-policy-checker/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ password-policy-checker ---
+[INFO] skip non existing resourceDirectory /home/ter/.gemini/antigravity/scratch/password-policy-checker/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ password-policy-checker ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ password-policy-checker ---
+[INFO] skip non existing resourceDirectory /home/ter/.gemini/antigravity/scratch/password-policy-checker/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ password-policy-checker ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ password-policy-checker ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ru.piv021.passwordchecker.PasswordPolicyCheckerTest
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.079 s <<< FAILURE! -- in ru.piv021.passwordchecker.PasswordPolicyCheckerTest
+[ERROR] ru.piv021.passwordchecker.PasswordPolicyCheckerTest.tc08TripleRepeatAtEndMustFail -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at ru.piv021.passwordchecker.PasswordPolicyCheckerTest.tc08TripleRepeatAtEndMustFail(PasswordPolicyCheckerTest.java:95)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   PasswordPolicyCheckerTest.tc08TripleRepeatAtEndMustFail:95 expected: <1> but was: <0>
+[INFO] 
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.506 s
+[INFO] Finished at: 2026-11-28T12:01:26+05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project password-policy-checker: There are test failures.
+[ERROR] 
+[ERROR] See /home/ter/.gemini/antigravity/scratch/password-policy-checker/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+MVN_EXIT=1
+
+=== CLI SCENARIOS (v1) ===
+[TC-01] PASS | exit=0 | stdout=[RESULT: VALID | strength=STRONG | score=6/6 | violations=NONE] | stderr=[]
+[TC-02] PASS | exit=0 | stdout=[RESULT: VALID | strength=MEDIUM | score=5/6 | violations=NONE] | stderr=[]
+[TC-03a] PASS | exit=0 | stdout=[RESULT: VALID | strength=MEDIUM | score=5/6 | violations=NONE] | stderr=[]
+[TC-03b] PASS | exit=0 | stdout=[RESULT: VALID | strength=STRONG | score=6/6 | violations=NONE] | stderr=[]
+[TC-04] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=LEN_MIN] | stderr=[]
+[TC-05] PASS | exit=0 | stdout=[RESULT: VALID | strength=MEDIUM | score=5/6 | violations=NONE] | stderr=[]
+[TC-06] PASS | exit=0 | stdout=[RESULT: VALID | strength=STRONG | score=6/6 | violations=NONE] | stderr=[]
+[TC-07] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=5/6 | violations=LEN_MAX] | stderr=[]
+[TC-08] FAIL | expected_exit=1 actual_exit=0 | expected_substr=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=NO_REPEAT] | stdout=[RESULT: VALID | strength=MEDIUM | score=5/6 | violations=NONE] | stderr=[]
+[TC-09a] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=NO_REPEAT] | stderr=[]
+[TC-09b] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=NO_REPEAT] | stderr=[]
+[TC-09c] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=DIGIT] | stderr=[]
+[TC-10a] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=2/6 | violations=NO_SPACE,ASCII_ONLY,UPPER,LOWER,SPECIAL] | stderr=[]
+[TC-10b] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=NO_SPACE] | stderr=[]
+[TC-10c] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=4/6 | violations=ASCII_ONLY] | stderr=[]
+[TC-11a] PASS | exit=1 | stdout=[RESULT: INVALID | strength=WEAK | score=1/6 | violations=LEN_MIN,UPPER,LOWER,DIGIT,SPECIAL] | stderr=[]
+[TC-11b] PASS | exit=0 | stdout=[RESULT: VALID | strength=MEDIUM | score=5/6 | violations=NONE] | stderr=[]
+[TC-12] PASS | exit=1 | stdout=[Line 1: VALID | strength=STRONG | score=6/6 | violations=NONE Line 2: INVALID | strength=WEAK | score=1/6 | violations=LEN_MIN,UPPER,LOWER,DIGIT,SPECIAL Line 3: INVALID | strength=WEAK | score=4/6 | violations=NO_SPACE Line 4: INVALID | strength=WEAK | score=4/6 | violations=NO_SPACE SUMMARY: total=4 valid=1 invalid=3] | stderr=[]
+[TC-13] PASS | exit=0 | stdout=[Line 1: VALID | strength=STRONG | score=6/6 | violations=NONE Line 2: VALID | strength=MEDIUM | score=5/6 | violations=NONE SUMMARY: total=2 valid=2 invalid=0] | stderr=[]
+[TC-14a] PASS | exit=2 | stdout=[] | stderr=[ERROR: Input contains no password lines]
+[TC-14b] PASS | exit=2 | stdout=[] | stderr=[ERROR: Input contains no password lines]
+[TC-14c] PASS | exit=1 | stdout=[Line 1: INVALID | strength=WEAK | score=1/6 | violations=LEN_MIN,UPPER,LOWER,DIGIT,SPECIAL SUMMARY: total=1 valid=0 invalid=1] | stderr=[]
+[TC-15a] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15b] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15c] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15d] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15e] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15f] PASS | exit=2 | stdout=[] | stderr=[ERROR: Invalid arguments. Usage: --single <pwd> | --file <path> | --stdin]
+[TC-15g] PASS | exit=2 | stdout=[] | stderr=[ERROR: Cannot read file: tests/missing.txt]
+[TC-15h] PASS | exit=2 | stdout=[] | stderr=[ERROR: Cannot read file: tests]
+TOTAL_CHECKS=30 PASS=29 FAIL=1
+SCENARIOS_EXIT=1
